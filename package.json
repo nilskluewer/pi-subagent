@@ -1,7 +1,7 @@
 {
   "name": "@nilskluewer/pi-subagent",
-  "version": "0.12.1",
-  "description": "Minimal subagent tool for Pi: runs one task in an isolated pi child process, reports the exact cost (counted in the session totals), and leaves orchestration to codemode.",
+  "version": "0.12.2",
+  "description": "Subagent tool for the Pi coding agent: delegate a task to an isolated Pi child process, track its exact cost, and compose calls with codemode.",
   "type": "module",
   "keywords": [
     "pi-package",
@@ -10,7 +10,10 @@
     "pi-extension",
     "subagent",
     "agent",
-    "tool"
+    "tool",
+    "task-delegation",
+    "codemode",
+    "child-process"
   ],
   "author": {
     "name": "Nils Klüwer",

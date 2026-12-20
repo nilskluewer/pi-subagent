@@ -1,6 +1,6 @@
 # @nilskluewer/pi-subagent
 
-One `subagent` tool for Pi. It runs a task in an isolated `pi` child process and returns the answer **and the exact cost of the run**.
+Delegate a task from the Pi coding agent to an isolated Pi child process. The `subagent` tool returns the answer **and the exact cost of the run**; use codemode to compose multiple calls.
 
 **0.11.0:** Add F8 to open subagent sessions and per-call spending limits (default: $10 or 100 turns).
 
