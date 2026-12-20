@@ -22,7 +22,8 @@ jobs:
       - name: Install Pi
         run: npm install -g @earendil-works/pi-coding-agent@latest
       - name: Install dependencies
-        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+        # Node tests import the Pi peer dependencies directly; Pi itself supplies them at runtime.
+        run: if [ -f package-lock.json ]; then npm ci --legacy-peer-deps=false; else npm install --legacy-peer-deps=false; fi
       - run: npm test --if-present
       - name: Smoke test (load the packed tarball in Pi)
         run: npm run smoke

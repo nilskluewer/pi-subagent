@@ -1,0 +1,37 @@
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+      - name: Verify tag and release commit
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+          git merge-base --is-ancestor HEAD origin/main
+      - name: Install Pi
+        run: npm install -g @earendil-works/pi-coding-agent@latest
+      - name: Install dependencies
+        # Node tests import the Pi peer dependencies directly; Pi itself supplies them at runtime.
+        run: if [ -f package-lock.json ]; then npm ci --legacy-peer-deps=false; else npm install --legacy-peer-deps=false; fi
+      - run: npm test
+      # prepublishOnly runs the packed-tarball Pi smoke test.
+      - run: npm publish --access public --provenance
