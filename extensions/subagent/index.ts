@@ -13,7 +13,8 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { type Usage, Type } from "@earendil-works/pi-ai";
+import type { Usage } from "@earendil-works/pi-ai";
+import { Type } from "typebox";
 import { type ExtensionAPI, DEFAULT_MAX_BYTES, formatSize, truncateHead } from "@earendil-works/pi-coding-agent";
 import { type ChildResult, type Progress, runChild } from "./child.ts";
 import { setActiveToolsProvider } from "./inherited-tools.ts";
