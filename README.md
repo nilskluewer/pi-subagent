@@ -1,5 +1,8 @@
 # @nilskluewer/pi-subagent
 
+[![npm version](https://img.shields.io/npm/v/@nilskluewer/pi-subagent?style=for-the-badge)](https://www.npmjs.com/package/@nilskluewer/pi-subagent)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+
 Delegate a task from the Pi coding agent to an isolated Pi child process. The `subagent` tool returns the answer **and the exact cost of the run**; use codemode to compose multiple calls.
 
 **0.11.0:** Add F8 to open subagent sessions and per-call spending limits (default: $10 or 100 turns).

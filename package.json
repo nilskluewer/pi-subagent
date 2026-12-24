@@ -1,6 +1,6 @@
 {
   "name": "@nilskluewer/pi-subagent",
-  "version": "0.12.2",
+  "version": "0.12.3",
   "description": "Subagent tool for the Pi coding agent: delegate a task to an isolated Pi child process, track its exact cost, and compose calls with codemode.",
   "type": "module",
   "keywords": [
